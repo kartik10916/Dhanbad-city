@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Dhanbad — Coal History &amp; Newer Sights{% endblock %}</title>
+<meta name="description" content="A layered look at Dhanbad, Jharkhand: a century of coal mining history, and the dams, lakes, falls and campuses of its life above ground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- Nav overlay for mobile -->
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<!-- ============================================================ -->
+<!-- Icon sprite — hand-drawn line icons, referenced with <use>    -->
+<!-- ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+
+    <symbol id="icon-mark" viewBox="0 0 24 24">
+      <path d="M4 20 L4 13 Q4 8 9 8 Q7 4 11 2 Q10 6 14 6 Q19 6 19 12 L19 20 Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-flame" viewBox="0 0 24 24">
+      <path d="M12 2c1 3-2 4-2 7a3 3 0 0 0 6 0c1 1 1.5 2.5 1.5 4A5.5 5.5 0 0 1 12 19a5.5 5.5 0 0 1-5.5-6c0-3 2-4.5 3-6.5.5 1.5 1 2 1.5 1.5C10.5 6 11 4 12 2Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icon-pickaxe" viewBox="0 0 24 24">
+      <path d="M4 4c4 0 8 2 10 6M20 4c-4 0-8 2-10 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M11.5 9.5 4 19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-rail" viewBox="0 0 24 24">
+      <path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 6v14M11 6v14M16 6v14" stroke="currentColor" stroke-width="1.1" fill="none" opacity="0.6"/>
+    </symbol>
+
+    <symbol id="icon-institute" viewBox="0 0 24 24">
+      <path d="M12 3 22 8H2Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+      <path d="M4 10v8M9 10v8M15 10v8M20 10v8M2 20h20" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-factory" viewBox="0 0 24 24">
+      <path d="M3 20V11l5 3v-3l5 3v-3l6-3v9Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+      <path d="M16 8V4M16 4c0-1 1.5-1 1.5 0s1.5 1 1.5 0M3 20h18" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-city" viewBox="0 0 24 24">
+      <path d="M3 20V9l4-2v13M10 20V6l4-3v17M17 20v-9l4 2v7M3 20h18" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-dam" viewBox="0 0 24 24">
+      <path d="M2 12h5l3-4 3 4h5l3-3v11H2Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+      <path d="M2 16q2.5-1.5 5 0t5 0 5 0 5 0" stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.7"/>
+    </symbol>
+
+    <symbol id="icon-lake" viewBox="0 0 24 24">
+      <path d="M6 14c1-6 3-9 3-9s2 3 3 9" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M2 15q2.5-2 5 0t5 0 5 0 5 0M2 19q2.5-2 5 0t5 0 5 0 5 0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+    </symbol>
+
+    <symbol id="icon-falls" viewBox="0 0 24 24">
+      <path d="M7 2v9M12 2v13M17 2v9" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M3 15q2-1.5 4 0t4 0 4 0 4 0M3 20q2-1.5 4 0t4 0 4 0 4 0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+    </symbol>
+
+    <symbol id="icon-park" viewBox="0 0 24 24">
+      <path d="M12 2 7 10h3l-4 6h4v6h4v-6h4l-4-6h3Z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icon-temple" viewBox="0 0 24 24">
+      <path d="M12 2 8 8h8ZM6 8v11M18 8v11M6 19h12M9 19v-6h6v6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icon-chevron-up" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+  </defs>
+</svg>
+
+<!-- ============================================================ -->
+<!-- Nav                                                           -->
+<!-- ============================================================ -->
+<header class="site-nav">
+  <a class="brand" href="{{ url_for('home') }}">
+    <svg class="brand-mark" width="20" height="20"><use href="#icon-mark"/></svg>
+    <span>Dhanbad</span>
+  </a>
+  <button class="nav-toggle" aria-label="Toggle navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <nav>
+    <a href="{{ url_for('home') }}" class="{{ 'is-active' if request.endpoint == 'home' }}">Home</a>
+    <a href="{{ url_for('history') }}" class="{{ 'is-active' if request.endpoint == 'history' }}">Coal History</a>
+    <a href="{{ url_for('sights') }}" class="{{ 'is-active' if request.endpoint == 'sights' }}">Newer Sights</a>
+    <a href="{{ url_for('about') }}" class="{{ 'is-active' if request.endpoint == 'about' }}">About Dhanbad</a>
+  </nav>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<!-- Back to top -->
+<button class="back-to-top" aria-label="Back to top">
+  <svg><use href="#icon-arrow"/></svg>
+</button>
+
+<!-- ============================================================ -->
+<!-- Footer                                                        -->
+<!-- ============================================================ -->
+<footer class="site-footer">
+  <svg class="footer-seam" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,20 Q150,5 300,20 T600,20 T900,20 T1200,20" stroke="currentColor" stroke-width="1" fill="none" opacity="0.5"/>
+  </svg>
+  <div class="footer-row">
+    <p>Dhanbad, Jharkhand — the Coal Capital of India.</p>
+    <p class="muted">Built with Flask · content sourced from public records &amp; travel references</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <!-- Ambient particles -->
+  <div class="hero-particles" aria-hidden="true">
+    <div class="particle" style="left:10%;bottom:20%;--size:2px;--dur:7s;--delay:0s;--drift:20px;--peak-opacity:0.5"></div>
+    <div class="particle" style="left:25%;bottom:30%;--size:3px;--dur:9s;--delay:1.2s;--drift:-15px;--peak-opacity:0.7"></div>
+    <div class="particle" style="left:40%;bottom:10%;--size:2px;--dur:6s;--delay:2.5s;--drift:25px;--peak-opacity:0.4"></div>
+    <div class="particle" style="left:55%;bottom:25%;--size:4px;--dur:10s;--delay:0.8s;--drift:-30px;--peak-opacity:0.6"></div>
+    <div class="particle" style="left:70%;bottom:15%;--size:2px;--dur:8s;--delay:3s;--drift:10px;--peak-opacity:0.5"></div>
+    <div class="particle" style="left:85%;bottom:35%;--size:3px;--dur:7s;--delay:1.5s;--drift:-20px;--peak-opacity:0.4"></div>
+    <div class="particle" style="left:15%;bottom:40%;--size:2px;--dur:11s;--delay:4s;--drift:15px;--peak-opacity:0.3"></div>
+    <div class="particle" style="left:60%;bottom:5%;--size:3px;--dur:8s;--delay:2s;--drift:-25px;--peak-opacity:0.5"></div>
+    <div class="particle" style="left:35%;bottom:50%;--size:2px;--dur:9s;--delay:3.5s;--drift:30px;--peak-opacity:0.4"></div>
+    <div class="particle" style="left:80%;bottom:45%;--size:2px;--dur:7s;--delay:0.5s;--drift:-10px;--peak-opacity:0.3"></div>
+    <div class="particle" style="left:5%;bottom:55%;--size:3px;--dur:10s;--delay:2.8s;--drift:20px;--peak-opacity:0.5"></div>
+    <div class="particle" style="left:50%;bottom:60%;--size:2px;--dur:6s;--delay:1s;--drift:-15px;--peak-opacity:0.4"></div>
+  </div>
+
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Jharkhand, India</p>
+    <h1 class="hero-title">Dhanbad</h1>
+    <p class="hero-tagline">A century underground. A newer life above ground.</p>
+    <p class="hero-lede">
+      Dhanbad grew up on coal — the Jharia coalfield beneath it holds India's
+      largest reserve of coking coal, and its mines have been burning,
+      literally, since 1916. But the same district also holds dammed rivers,
+      a forest-fringed lake sanctuary, a sacred Jain hilltop, and a century-old
+      institute that now trains the engineers who study the ground it once only
+      dug up. This is the story of India's coal capital — what it was built on,
+      and what it's building toward.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('history') }}">Read the coal history</a>
+      <a class="btn btn-ghost" href="{{ url_for('sights') }}">See newer sights</a>
+      <a class="btn btn-ghost" href="{{ url_for('about') }}">About Dhanbad</a>
+    </div>
+  </div>
+
+  <dl class="fact-strip">
+    {% for f in facts %}
+    <div class="fact">
+      <dt>{{ f.label }}</dt>
+      <dd>{{ f.value }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</section>
+
+<svg class="seam-divider seam--intro" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+  <path class="band-1" d="M0,0 H1200 V40 C1050,70 900,10 750,45 C600,80 450,15 300,50 C200,70 100,30 0,45 Z"/>
+  <path class="band-2" d="M0,45 C100,30 200,70 300,50 C450,15 600,80 750,45 C900,10 1050,70 1200,40 V90 C1050,120 900,60 750,95 C600,130 450,65 300,100 C200,120 100,80 0,95 Z"/>
+  <path class="band-3" d="M0,95 C100,80 200,120 300,100 C450,65 600,130 750,95 C900,60 1050,120 1200,90 V160 H0 Z"/>
+</svg>
+
+<section class="teaser teaser--history reveal">
+  <div class="teaser-copy">
+    <p class="eyebrow eyebrow--ember">01 — Beneath the surface</p>
+    <h2>A century spent underground</h2>
+    <p>
+      From the first railway in 1880 to coal fires that have burned for over
+      a hundred years, Dhanbad's identity was forged entirely below the
+      surface. The Jharia coalfield — 280 square kilometres of coal-bearing
+      strata — has shaped the city's railways, its institutes, its economy,
+      and even its geology. Here's how a stretch of the Damodar valley
+      became India's coal capital.
+    </p>
+    <a class="link-arrow" href="{{ url_for('history') }}">
+      Read the full timeline — 20 events, 250 million years
+      <svg width="16" height="16"><use href="#icon-arrow"/></svg>
+    </a>
+  </div>
+  <ol class="mini-timeline">
+    {% for e in history_preview %}
+    <li>
+      <span class="mini-year">{{ e.year }}</span>
+      <span class="mini-title">{{ e.title }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<svg class="seam-divider seam--to-sights" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+  <path class="band-1" d="M0,0 H1200 V40 C1050,70 900,10 750,45 C600,80 450,15 300,50 C200,70 100,30 0,45 Z"/>
+  <path class="band-2" d="M0,45 C100,30 200,70 300,50 C450,15 600,80 750,45 C900,10 1050,70 1200,40 V90 C1050,120 900,60 750,95 C600,130 450,65 300,100 C200,120 100,80 0,95 Z"/>
+  <path class="band-3" d="M0,95 C100,80 200,120 300,100 C450,65 600,130 750,95 C900,60 1050,120 1200,90 V160 H0 Z"/>
+</svg>
+
+<section class="teaser teaser--sights reveal">
+  <div class="teaser-copy">
+    <p class="eyebrow eyebrow--leaf">02 — Above ground</p>
+    <h2>What's newer, and worth seeing</h2>
+    <p>
+      Dammed rivers, a wildlife sanctuary built around a hundred-year-old
+      lake, a waterfall a short drive from the station, and the highest peak
+      in Jharkhand — Dhanbad's district has a quieter, greener side that
+      rarely makes the headlines about coal. From Maithon Dam's underground
+      powerhouse to the glowing cracks of Jharia at night, there are
+      12 sights worth the visit.
+    </p>
+    <a class="link-arrow" href="{{ url_for('sights') }}">
+      Explore all 12 sights
+      <svg width="16" height="16"><use href="#icon-arrow"/></svg>
+    </a>
+  </div>
+  <div class="card-grid card-grid--preview">
+    {% for s in sights_preview %}
+    <article class="sight-card sight-card--{{ s.accent }} reveal">
+      <svg class="sight-icon" width="28" height="28"><use href="#icon-{{ s.icon }}"/></svg>
+      <h3>{{ s.name }}</h3>
+      <p class="sight-meta">{{ s.category }} · {{ s.distance }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- About teaser -->
+<section class="teaser teaser--about reveal">
+  <div class="teaser-copy">
+    <p class="eyebrow">03 — Know the city</p>
+    <h2>More than a mining town</h2>
+    <p>
+      Geography, climate, festivals, cuisine, connectivity, education —
+      Dhanbad is a city with layers that go beyond the coal seams it's
+      famous for. A cosmopolitan mix of tribal heritage and migrant
+      communities, home to India's mine safety regulator, its oldest mining
+      research institute, and one of its youngest IITs.
+    </p>
+    <a class="link-arrow" href="{{ url_for('about') }}">
+      Read the full profile
+      <svg width="16" height="16"><use href="#icon-arrow"/></svg>
+    </a>
+  </div>
+  <div class="about-preview-grid">
+    <div class="about-preview-item reveal">
+      <svg class="sight-icon" width="24" height="24" style="color:var(--ember)"><use href="#icon-factory"/></svg>
+      <h3>Economy</h3>
+      <p class="sight-meta">Coal · Industry · Education</p>
+    </div>
+    <div class="about-preview-item reveal">
+      <svg class="sight-icon" width="24" height="24" style="color:var(--leaf)"><use href="#icon-park"/></svg>
+      <h3>Geography</h3>
+      <p class="sight-meta">Plateau · Rivers · Hills</p>
+    </div>
+    <div class="about-preview-item reveal">
+      <svg class="sight-icon" width="24" height="24" style="color:var(--water)"><use href="#icon-rail"/></svg>
+      <h3>Connectivity</h3>
+      <p class="sight-meta">Rail · Road · Air</p>
+    </div>
+    <div class="about-preview-item reveal">
+      <svg class="sight-icon" width="24" height="24" style="color:var(--ember)"><use href="#icon-temple"/></svg>
+      <h3>Culture</h3>
+      <p class="sight-meta">Festivals · Languages · Heritage</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

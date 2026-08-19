@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}About Dhanbad — Geography, Culture & Life{% endblock %}
+{% block content %}
+
+<section class="page-head page-head--ember">
+  <p class="eyebrow eyebrow--ember">The coal capital of India</p>
+  <h1>About Dhanbad</h1>
+  <p class="page-lede">
+    More than just mines and coal seams — Dhanbad is a city of 1.2 million
+    people, home to one of India's oldest technical universities, a mosaic
+    of tribal and migrant cultures, and a landscape that ranges from
+    underground fire zones to forested hills and dammed rivers. Here's a
+    deeper look at the place and its people.
+  </p>
+</section>
+
+{% for key, section in sections.items() %}
+<section class="about-section {{ 'about-section--alt' if loop.index is odd }} reveal">
+  <div class="about-section-inner">
+    <div class="about-header">
+      <svg class="about-icon about-icon--{{ 'ember' if loop.index % 3 == 1 else ('leaf' if loop.index % 3 == 2 else 'water') }}" width="32" height="32">
+        <use href="#icon-{{ section.icon }}"/>
+      </svg>
+      <div>
+        <p class="eyebrow eyebrow--{{ 'ember' if loop.index % 3 == 1 else ('leaf' if loop.index % 3 == 2 else 'water') }}">{{ '%02d' | format(loop.index) }} — {{ key | replace('_', ' ') | title }}</p>
+        <h2>{{ section.title }}</h2>
+      </div>
+    </div>
+    <p class="about-text">{{ section.text }}</p>
+    <ul class="about-details">
+      {% for detail in section.details %}
+      <li class="reveal">
+        <span class="about-detail-marker"></span>
+        <span>{{ detail }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+
+<section class="about-stats reveal">
+  <div class="about-stats-inner">
+    <p class="eyebrow eyebrow--ember">Dhanbad at a glance</p>
+    <h2>By the numbers</h2>
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <span class="stat-number">19.4B</span>
+        <span class="stat-label">Tonnes of coking coal reserves</span>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number">1894</span>
+        <span class="stat-label">Year commercial mining began</span>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number">67</span>
+        <span class="stat-label">Active underground fire zones</span>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number">80+</span>
+        <span class="stat-label">Mines operated by BCCL</span>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number">1.2M</span>
+        <span class="stat-label">City population</span>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number">1926</span>
+        <span class="stat-label">Year ISM was founded</span>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number">2,075</span>
+        <span class="stat-label">Square kilometres (district area)</span>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number">100+</span>
+        <span class="stat-label">Years of underground fires</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-cta">
+  <a class="btn btn-primary" href="{{ url_for('history') }}">Explore the coal history →</a>
+  <a class="btn btn-ghost" href="{{ url_for('sights') }}" style="margin-left: 0.75rem;">See newer sights</a>
+</div>
+
+{% endblock %}

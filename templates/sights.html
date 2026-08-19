@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Newer Sights — Dhanbad · Dams, Lakes, Hills & Heritage{% endblock %}
+{% block content %}
+
+<section class="page-head page-head--leaf">
+  <p class="eyebrow eyebrow--leaf">Above ground</p>
+  <h1>Newer sights around Dhanbad</h1>
+  <p class="page-lede">
+    Beyond the collieries, the district holds a quieter geography: two
+    Damodar Valley Corporation dams, a wildlife sanctuary built around a
+    century-old lake, a waterfall, the highest peak in Jharkhand, the
+    surreal glow of Jharia's coal fires at night, and an industrial-era
+    township frozen in time. Most are an hour or less from the city centre.
+  </p>
+  <div class="page-meta">
+    <span class="page-meta-item">
+      <svg width="16" height="16" style="color:var(--leaf)"><use href="#icon-park"/></svg>
+      {{ sights | length }} places to visit
+    </span>
+    <span class="page-meta-item">
+      <svg width="16" height="16" style="color:var(--water)"><use href="#icon-dam"/></svg>
+      Dams · Lakes · Falls · Hills · Temples
+    </span>
+  </div>
+</section>
+
+<div class="card-grid card-grid--full">
+  {% for s in sights %}
+  <article class="sight-card sight-card--{{ s.accent }} reveal">
+    <div class="sight-card-top">
+      <svg class="sight-icon" width="30" height="30"><use href="#icon-{{ s.icon }}"/></svg>
+      <span class="sight-distance">{{ s.distance }}</span>
+    </div>
+    <h3>{{ s.name }}</h3>
+    <p class="sight-meta">{{ s.category }} · Best {{ s.best_time }}</p>
+    <p class="sight-text">{{ s.text }}</p>
+  </article>
+  {% endfor %}
+</div>
+
+<section class="callout reveal">
+  <p>
+    Best time to visit most of these is between October and March, when
+    Jharkhand's weather is driest and coolest — the dams and the lake are
+    at their calmest, and the waterfall is best caught just after monsoon,
+    from August through the start of winter. For Parasnath Hill, clear
+    winter mornings offer the best visibility for the climb.
+  </p>
+</section>
+
+<section class="callout reveal">
+  <p>
+    Getting around: most sights are accessible by car or auto-rickshaw from
+    Dhanbad Junction. Maithon and Panchet dams can be combined into a single
+    day trip. Topchanchi Lake and Parasnath Hill are best as separate
+    half-day or full-day excursions. Local guides are available at most
+    major sites.
+  </p>
+</section>
+
+<div class="page-cta">
+  <a class="btn btn-primary" href="{{ url_for('history') }}">← Back to the coal history</a>
+  <a class="btn btn-ghost" href="{{ url_for('about') }}" style="margin-left: 0.75rem;">About Dhanbad</a>
+</div>
+
+{% endblock %}

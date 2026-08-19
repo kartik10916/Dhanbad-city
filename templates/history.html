@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Coal History — Dhanbad · From Gondwana to Smart City{% endblock %}
+{% block content %}
+
+<section class="page-head page-head--ember">
+  <p class="eyebrow eyebrow--ember">Beneath the surface</p>
+  <h1>The coal history of Dhanbad</h1>
+  <p class="page-lede">
+    Dhanbad exists because of what's underneath it. The Jharia coalfield —
+    280 sq km of the Damodar valley — holds India's largest coking-coal
+    reserve, and the district's whole shape, its railways, its institutes,
+    its ongoing fires, grew out of more than a century of digging it up.
+    This timeline traces the story from geological formation through
+    colonial extraction to today's complex legacy of fire, resettlement
+    and transformation.
+  </p>
+  <div class="page-meta">
+    <span class="page-meta-item">
+      <svg width="16" height="16" style="color:var(--ember)"><use href="#icon-flame"/></svg>
+      {{ events | length }} events
+    </span>
+    <span class="page-meta-item">
+      <svg width="16" height="16" style="color:var(--ember)"><use href="#icon-pickaxe"/></svg>
+      250 million years of history
+    </span>
+  </div>
+</section>
+
+<ol class="timeline">
+  {% for e in events %}
+  <li class="timeline-item reveal">
+    <div class="timeline-marker">
+      <svg width="20" height="20"><use href="#icon-{{ e.icon }}"/></svg>
+    </div>
+    <div class="timeline-card">
+      <span class="timeline-year">{{ e.year }}</span>
+      <h3>{{ e.title }}</h3>
+      <p>{{ e.text }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+
+<section class="callout reveal">
+  <p>
+    Jharia's underground fires are believed to have consumed around
+    37 million tonnes of coal since 1916. They've reshaped the ground
+    above them — causing subsidence across 67 active fire zones that has,
+    over the decades, prompted ongoing resettlement efforts affecting
+    nearly 100,000 families. It's the cost side of the same ledger that
+    makes Dhanbad India's coal capital — and a reminder that the story
+    of a city built on coal is never just about economics.
+  </p>
+</section>
+
+<section class="callout reveal">
+  <p>
+    Today, Dhanbad is at a crossroads. The coal that built it still
+    generates the bulk of its economy, but the city is slowly diversifying —
+    through education, through its Smart City designation, and through
+    a growing awareness that the ground beneath Jharia cannot burn forever
+    without consequence. The next chapter is being written now.
+  </p>
+</section>
+
+<div class="page-cta">
+  <a class="btn btn-primary" href="{{ url_for('sights') }}">See what's above ground →</a>
+  <a class="btn btn-ghost" href="{{ url_for('about') }}" style="margin-left: 0.75rem;">About Dhanbad</a>
+</div>
+
+{% endblock %}
